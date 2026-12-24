@@ -174,7 +174,34 @@ else{clients=[];meetings=[];const {error:insertError}=await cloudClient.from('cr
 cloudReady=true;showWorkspace()}
 async function signOutCRM(msg=''){const u=currentUser;if(cloudReady&&u){try{clearTimeout(cloudTimer);await cloudClient.from('crm_data').upsert({user_id:u.id,clients,meetings,updated_at:new Date().toISOString()},{onConflict:'user_id'})}catch(e){}}
 cloudReady=false;currentUser=null;try{await cloudClient.auth.signOut({scope:'local'})}catch(e){}showLogin(msg)}
-loginForm.addEventListener('submit',async e=>{e.preventDefault();loginError.textContent='';loginButton.disabled=true;loginButton.textContent='Signing in…';try{if(!cloudClient)throw new Error('Secure connection is not ready. Refresh the page and try again.');const {data,error}=await cloudClient.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});if(error)throw error;if(data.user)await loadUserCRM(data.user)}catch(err){showLogin(err.message||'Sign in failed. Please try again.')}finally{loginButton.disabled=false;loginButton.textContent='Sign in'}});
+loginForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  loginError.textContent='';
+  loginButton.disabled=true;
+  loginButton.textContent='Signing in…';
+
+  try{
+    if(!cloudClient) throw new Error('Supabase connection is not ready.');
+
+    const {data,error}=await cloudClient.auth.signInWithPassword({
+      email:document.getElementById('loginEmail').value.trim(),
+      password:document.getElementById('loginPassword').value
+    });
+
+    if(error) throw error;
+    if(!data.user) throw new Error('No user returned from Supabase.');
+
+    alert('Login accepted. Checking CRM data...');
+    await loadUserCRM(data.user);
+
+  }catch(err){
+    alert('LOGIN ERROR: '+(err.message||'Unknown error'));
+    loginError.textContent=err.message||'Sign in failed.';
+  }finally{
+    loginButton.disabled=false;
+    loginButton.textContent='Sign in';
+  }
+});
 // Admin: read-only overview of all users (the database only returns other users' rows if the account has role=admin)
 const isAdmin=()=>!!(currentUser&&currentUser.app_metadata&&currentUser.app_metadata.role==='admin');
 let adminRows=[],adminSel=null;
