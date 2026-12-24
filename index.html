@@ -178,22 +178,240 @@ loginForm.addEventListener('submit',async e=>{e.preventDefault();loginError.text
 // Admin: read-only overview of all users (the database only returns other users' rows if the account has role=admin)
 const isAdmin=()=>!!(currentUser&&currentUser.app_metadata&&currentUser.app_metadata.role==='admin');
 let adminRows=[],adminSel=null;
-async function loadAdmin(){if(!isAdmin()){showView('dash');return}const el=document.getElementById('adminBody');el.innerHTML='<div class="empty">Loading…</div>';
-const [a,b]=await Promise.all([cloudClient.from('crm_data').select('user_id,clients,meetings,updated_at'),cloudClient.from('profiles').select('user_id,email')]);
-if(a.error||b.error){el.innerHTML='<div class="empty">Could not load: '+esc((a.error||b.error).message)+'</div>';return}
-const m=new Map();(b.data||[]).forEach(p=>m.set(p.user_id,{id:p.user_id,email:p.email||p.user_id,clients:[],meetings:[],upd:''}));
-(a.data||[]).forEach(r=>{const u=m.get(r.user_id)||{id:r.user_id,email:r.user_id};u.clients=Array.isArray(r.clients)?r.clients:[];u.meetings=Array.isArray(r.meetings)?r.meetings:[];u.upd=r.updated_at||'';m.set(r.user_id,u)});
-adminRows=[...m.values()].sort((x,y)=>String(x.email).localeCompare(String(y.email)));renderAdmin()}
-function adminPick(id){adminSel=adminSel===id?null:id;renderAdmin()}
-function renderAdmin(){const el=document.getElementById('adminBody'),t={l:0,m:0,s:{}};adminRows.forEach(u=>{t.l+=u.clients.length;t.m+=u.meetings.length;u.clients.forEach(c=>t.s[c.status]=(t.s[c.status]||0)+1)});
-let h=`<div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><div class="label">USERS</div><strong>${adminRows.length}</strong><small>Accounts</small></div><div class="stat"><div class="label">TOTAL LEADS</div><strong>${t.l}</strong><small>All users</small></div><div class="stat"><div class="label">MEETINGS</div><strong>${t.m}</strong><small>All users</small></div><div class="stat"><div class="label">DEALS DONE</div><strong>${t.s['Deal Done']||0}</strong><small>All users</small></div></div>`;
-h+='<div style="margin:14px 0">'+STAGES.map(x=>`<span class="pill ${cls(x)}" style="margin:0 6px 6px 0;display:inline-block">${esc(x)} · ${t.s[x]||0}</span>`).join('')+'</div>';
-h+='<div class="tablewrap"><table><thead><tr><th>USER</th><th>LEADS</th><th>MEETINGS</th><th>LAST SYNC</th></tr></thead><tbody>'+adminRows.map(u=>`<tr class="urow" onclick="adminPick('${esc(u.id)}')"><td class="client">${esc(u.email)}</td><td>${u.clients.length}</td><td>${u.meetings.length}</td><td>${u.upd?esc(fmtDT(u.upd)):'Never signed in'}</td></tr>`).join('')+'</tbody></table></div>';
-const u=adminRows.find(x=>x.id===adminSel);
-if(u){const L=u.clients.slice().sort((a,b)=>STAGES.indexOf(a.status)-STAGES.indexOf(b.status));
-h+=`<h3 style="margin:22px 0 6px">${esc(u.email)}: ${L.length} leads</h3>`+(L.map(c=>{const cm=(c.comments||[]).slice().sort((a,b)=>(b.t||'').localeCompare(a.t||''));return `<details class="adl"><summary><b>${esc(c.name)}</b><span class="pill ${cls(c.status)}">${esc(c.status)}</span><span class="muted">${esc([c.phone,c.budget,c.area].filter(Boolean).join(' · '))}</span><span class="muted">${c.next?'Follow-up '+esc(c.next):''}</span><span class="muted">💬 ${cm.length}</span></summary>${cm.map(k=>`<div class="cmt"><div class="muted">${esc(fmtDT(k.t))}</div><div>${esc(k.text).replace(/\n/g,'<br>')}</div></div>`).join('')||'<div class="cmt muted">No comments.</div>'}</details>`}).join('')||'<div class="empty">No leads.</div>');
-const M=u.meetings.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));h+=`<h3 style="margin:22px 0 6px">Meetings (${M.length})</h3>`+(M.map(x=>`<div class="cmt"><b>${esc(x.date)} ${esc(x.time)}</b> · ${esc(x.title)} <span class="muted">${esc(x.loc||'')}</span></div>`).join('')||'<div class="empty">No meetings.</div>')}
-el.innerHTML=h}
+
+async function loadAdmin(){
+  if(!isAdmin()){showView('dash');return}
+  const el=document.getElementById('adminBody');
+  el.innerHTML='<div class="empty">Loading…</div>';
+
+  const [a,b]=await Promise.all([
+    cloudClient.from('crm_data').select('user_id,clients,meetings,updated_at'),
+    cloudClient.from('profiles').select('user_id,email,full_name')
+  ]);
+
+  if(a.error||b.error){
+    el.innerHTML='<div class="empty">Could not load: '+esc((a.error||b.error).message)+'</div>';
+    return;
+  }
+
+  const names={
+    'nihednessrine@gmail.com':'Nihed',
+    'mawad3642@gmail.com':'Mohamed Awad',
+    'mohamed.awad.dxb@gmail.com':'Admin'
+  };
+
+  const m=new Map();
+  (b.data||[]).forEach(p=>m.set(p.user_id,{
+    id:p.user_id,email:p.email||p.user_id,
+    name:p.full_name||names[p.email]||p.email||p.user_id,
+    clients:[],meetings:[],upd:''
+  }));
+
+  (a.data||[]).forEach(r=>{
+    const u=m.get(r.user_id)||{
+      id:r.user_id,email:r.user_id,name:r.user_id,
+      clients:[],meetings:[],upd:''
+    };
+    u.clients=Array.isArray(r.clients)?r.clients:[];
+    u.meetings=Array.isArray(r.meetings)?r.meetings:[];
+    u.upd=r.updated_at||'';
+    m.set(r.user_id,u);
+  });
+
+  adminRows=[...m.values()].sort((x,y)=>x.name.localeCompare(y.name));
+  renderAdmin();
+}
+
+function adminPick(id){
+  adminSel=adminSel===id?null:id;
+  renderAdmin();
+}
+
+async function adminSaveLead(ownerId,leadId){
+  const f=document.getElementById('adminLead_'+ownerId+'_'+leadId);
+  if(!f)return;
+  const E=f.elements;
+
+  if(E.next.value&&!E.nextTime.value){
+    alert('Please choose a follow-up time.');
+    E.nextTime.focus();
+    return;
+  }
+
+  const u=adminRows.find(x=>x.id===ownerId);
+  if(!u)return;
+  const old=u.clients.find(c=>String(c.id)===String(leadId));
+  if(!old)return;
+
+  const updated={...old,status:E.status.value};
+  LF.forEach(k=>updated[k]=E[k].value);
+
+  const comment=E.adminComment.value.trim();
+  if(comment){
+    updated.comments=[
+      ...(old.comments||[]),
+      {id:Date.now(),t:new Date().toISOString(),text:comment}
+    ];
+  }
+
+  const newClients=u.clients.map(c=>
+    String(c.id)===String(leadId)?updated:c
+  );
+
+  const {error}=await cloudClient.from('crm_data')
+    .update({clients:newClients,updated_at:new Date().toISOString()})
+    .eq('user_id',ownerId);
+
+  if(error){
+    alert('Save failed: '+error.message);
+    return;
+  }
+
+  u.clients=newClients;
+  u.upd=new Date().toISOString();
+  renderAdmin();
+  alert('Lead updated successfully.');
+}
+
+async function adminTransferLead(ownerId,leadId){
+  const f=document.getElementById('adminLead_'+ownerId+'_'+leadId);
+  if(!f)return;
+
+  const target=f.elements.transferOwner.value;
+  if(!target){
+    alert('Please select a new owner.');
+    return;
+  }
+  if(target===ownerId){
+    alert('This lead already belongs to this user.');
+    return;
+  }
+  if(!confirm('Transfer this lead to the selected user?'))return;
+
+  const {data,error}=await cloudClient.rpc('admin_transfer_lead',{
+    p_source_user_id:ownerId,
+    p_target_user_id:target,
+    p_lead_id:String(leadId)
+  });
+
+  if(error){
+    alert('Transfer failed: '+error.message);
+    return;
+  }
+  if(data&&!data.success){
+    alert('Transfer was not completed.');
+    return;
+  }
+
+  adminSel=target;
+  await loadAdmin();
+  alert('Lead transferred successfully.');
+}
+
+function renderAdmin(){
+  const el=document.getElementById('adminBody');
+  const t={l:0,m:0,s:{}};
+
+  adminRows.forEach(u=>{
+    t.l+=u.clients.length;
+    t.m+=u.meetings.length;
+    u.clients.forEach(c=>{
+      t.s[c.status]=(t.s[c.status]||0)+1;
+    });
+  });
+
+  let h=`<div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="stat"><div class="label">USERS</div><strong>${adminRows.length}</strong><small>Accounts</small></div>
+    <div class="stat"><div class="label">TOTAL LEADS</div><strong>${t.l}</strong><small>All users</small></div>
+    <div class="stat"><div class="label">MEETINGS</div><strong>${t.m}</strong><small>All users</small></div>
+    <div class="stat"><div class="label">DEALS DONE</div><strong>${t.s['Deal Done']||0}</strong><small>All users</small></div>
+  </div>`;
+
+  h+='<div style="margin:14px 0">'+STAGES.map(x=>
+    `<span class="pill ${cls(x)}" style="margin:0 6px 6px 0;display:inline-block">${esc(x)} · ${t.s[x]||0}</span>`
+  ).join('')+'</div>';
+
+  h+='<div class="tablewrap"><table><thead><tr><th>OWNER</th><th>LEADS</th><th>MEETINGS</th><th>LAST SYNC</th></tr></thead><tbody>'+
+    adminRows.map(u=>`<tr class="urow" onclick="adminPick('${esc(u.id)}')">
+      <td class="client">${esc(u.name)}</td>
+      <td>${u.clients.length}</td><td>${u.meetings.length}</td>
+      <td>${u.upd?esc(fmtDT(u.upd)):'Never signed in'}</td>
+    </tr>`).join('')+'</tbody></table></div>';
+
+  const u=adminRows.find(x=>x.id===adminSel);
+
+  if(u){
+    const L=u.clients.slice().sort((a,b)=>
+      STAGES.indexOf(a.status)-STAGES.indexOf(b.status)
+    );
+
+    h+=`<h3 style="margin:22px 0 6px">${esc(u.name)}: ${L.length} leads</h3>`;
+
+    h+=L.map(c=>{
+      const cm=(c.comments||[]).slice().sort((a,b)=>
+        (b.t||'').localeCompare(a.t||'')
+      );
+      const fid='adminLead_'+u.id+'_'+c.id;
+
+      return `<details class="adl">
+        <summary><b>${esc(c.name)}</b>
+          <span class="pill ${cls(c.status)}">${esc(c.status)}</span>
+          <span class="muted">${esc([c.phone,c.budget,c.area].filter(Boolean).join(' · '))}</span>
+          <span class="muted">${c.next?'Follow-up '+esc(c.next):''}</span>
+          <span class="muted">💬 ${cm.length}</span>
+        </summary>
+
+        <form id="${esc(fid)}" onsubmit="event.preventDefault();adminSaveLead('${esc(u.id)}','${esc(c.id)}')">
+          <div class="formgrid">
+            <div class="field"><label>CLIENT NAME</label><input name="name" required value="${esc(c.name)}"></div>
+            <div class="field"><label>PHONE / WHATSAPP</label><input name="phone" value="${esc(c.phone)}"></div>
+            <div class="field"><label>PROPERTY TYPE / INTEREST</label><input name="type" value="${esc(c.type)}"></div>
+            <div class="field"><label>BUDGET</label><input name="budget" value="${esc(c.budget)}"></div>
+            <div class="field"><label>PREFERRED AREA</label><input name="area" value="${esc(c.area)}"></div>
+            <div class="field"><label>STAGE</label><select name="status">
+              ${STAGES.map(s=>`<option value="${esc(s)}" ${s===c.status?'selected':''}>${esc(s)}</option>`).join('')}
+            </select></div>
+            <div class="field"><label>LEAD SOURCE</label><input name="source" value="${esc(c.source)}"></div>
+            <div class="field"><label>FOLLOW-UP DATE</label><input name="next" type="date" value="${esc(c.next)}"></div>
+            <div class="field"><label>FOLLOW-UP TIME</label><input name="nextTime" type="time" value="${esc(c.nextTime)}"></div>
+            <div class="field wide"><label>ADD COMMENT / NOTE</label><textarea name="adminComment" placeholder="Add a comment or update..."></textarea></div>
+          </div>
+
+          <div class="modalactions">
+            <button class="btn gold" type="submit">Save Changes</button>
+          </div>
+
+          <div class="field" style="margin-top:15px">
+            <label>TRANSFER LEAD TO</label>
+            <select name="transferOwner">
+              <option value="">Select new owner</option>
+              ${adminRows.filter(x=>x.id!==u.id).map(x=>
+                `<option value="${esc(x.id)}">${esc(x.name)}</option>`
+              ).join('')}
+            </select>
+            <button type="button" class="btn ghost" style="margin-top:8px"
+              onclick="adminTransferLead('${esc(u.id)}','${esc(c.id)}')">Transfer Lead</button>
+          </div>
+        </form>
+
+        <h4 style="margin:16px 0 8px">Comments History</h4>
+        ${cm.map(k=>`<div class="cmt">
+          <div class="muted">${esc(fmtDT(k.t))}</div>
+          <div>${esc(k.text).replace(/\n/g,'<br>')}</div>
+        </div>`).join('')||'<div class="cmt muted">No comments.</div>'}
+      </details>`;
+    }).join('')||'<div class="empty">No leads.</div>';
+
+    const M=u.meetings.slice().sort((a,b)=>
+      (a.date+a.time).localeCompare(b.date+b.time)
+    );
+    h+=`<h3 style="margin:22px 0 6px">Meetings (${M.length})</h3>`+
+      (M.map(x=>`<div class="cmt"><b>${esc(x.date)} ${esc(x.time)}</b> · ${esc(x.title)} <span class="muted">${esc(x.loc||'')}</span></div>`).join('')||'<div class="empty">No meetings.</div>');
+  }
+
+  el.innerHTML=h;
+}
+
 // Auto sign-out after 5 minutes away from the site (tab hidden, window not focused, or page closed)
 const AWAY_MS=5*60*1000,LK='ma_crm_last_active';let lastInt=Date.now(),loggingOut=false;
 const touchActive=()=>{if(currentUser&&cloudReady)localStorage.setItem(LK,String(Date.now()))};
