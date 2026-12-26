@@ -44,28 +44,42 @@
   .cadd .btn{align-self:flex-end}
 }
 @media(max-width:380px){.h1{font-size:21px}.nav a{padding:9px 10px;font-size:12px}.actions .btn{padding:9px 10px;font-size:12px}}
-.adl{border-bottom:1px solid #f0f1f3;padding:10px 0}.adl summary{cursor:pointer;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.adl .cmt{margin-left:18px}.urow{cursor:pointer}.urow:hover{background:#f7f8fa}@media(max-width:760px){.side .nav:nth-of-type(1){gap:2px}.side .nav:nth-of-type(1) a b{display:none}.side .nav:nth-of-type(1) a{padding:10px 11px;font-size:13px}}</style></head>
+.adl{border-bottom:1px solid #f0f1f3;padding:10px 0}.adl summary{cursor:pointer;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.adl .cmt{margin-left:18px}.urow{cursor:pointer}.urow:hover{background:#f7f8fa}@media(max-width:760px){.side .nav:nth-of-type(1){gap:2px}.side .nav:nth-of-type(1) a b{display:none}.side .nav:nth-of-type(1) a{padding:10px 11px;font-size:13px}}.ownerchip{display:inline-block;margin-top:6px;font-size:11px;background:#eef1f5;color:#4a5560;border-radius:20px;padding:2px 9px;font-weight:600}.ownerchip.me{background:#f3ead7;color:#7a5b1c}#lowner{max-width:210px}</style></head>
 <body><section id="loginGate"><div class="loginCard"><div class="brand" style="color:#17202b">MOHAMED AWAD<span>REAL ESTATE CRM</span></div><h1 style="margin-top:25px">Welcome back</h1><p>Sign in to access your private CRM workspace.</p><form id="loginForm"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button id="loginButton" class="btn gold" type="submit">Sign in</button><div id="loginError" class="loginError" role="status"></div></form></div></section><div class="shell" style="display:none"><aside class="side"><div class="brand">MOHAMED AWAD<span>REAL ESTATE CRM</span></div><div class="navlabel">WORKSPACE</div><nav class="nav"><a class="active" data-v="dash" href="#dashboard" onclick="showView('dash')"><b>▦</b>Dashboard</a><a data-v="leads" href="#leads" onclick="showView('leads');return false"><b>☰</b>Leads</a><a href="#followups" onclick="showView('dash')"><b>◷</b>Follow-ups</a><a data-v="cal" href="#calendar" onclick="showView('cal');return false"><b>▣</b>Calendar</a><a data-v="admin" id="adminNav" href="#admin" style="display:none" onclick="showView('admin');return false"><b>★</b>Admin</a></nav><div class="navlabel">DATA</div><nav class="nav"><a href="#" onclick="backup();return false"><b>⬇</b>Backup all data</a><a href="#" onclick="document.getElementById('restoreFile').click();return false"><b>⬆</b>Restore data</a><a href="#" onclick="document.getElementById('importFile').click();return false"><b>⇪</b>Import leads (CSV/Excel)</a></nav><input type="file" id="restoreFile" accept=".json" hidden onchange="restore(this)"><input type="file" id="importFile" accept=".csv,.txt,.xlsx,.xls" hidden onchange="importLeads(this)"><div class="sidefoot">PRIVATE WORKSPACE · PREVIEW</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">YOUR BUSINESS AT A GLANCE</div><div class="h1">Dashboard</div><div class="sub">Welcome back, Mohamed.</div></div><div class="actions"><button class="btn" onclick="openMeet()">+ Add Meeting</button><button class="btn gold" onclick="openModal()">+ Add Client</button><div class="authTop"><span id="signedInEmail" class="muted"></span><button class="btn ghost" onclick="signOutCRM()">Sign out</button><div class="avatar">MA</div></div></div></header>
 <div id="dashView"><section class="panel" id="stagePanel"><div class="panelhead"><h2>Leads by Stage</h2><span class="muted" id="stageTotal"></span></div><div class="stagegrid" id="stageCounts"></div></section>
 <section class="panel" id="followups"><div class="panelhead"><h2>Follow-up Overview</h2><span class="muted">Based on next follow-up date</span></div><div class="tablewrap"><table><thead><tr><th>CLIENT</th><th>STATUS</th><th>NEXT FOLLOW-UP</th><th>PHONE</th></tr></thead><tbody id="followRows"></tbody></table></div></section>
 
-</div><div id="calView" style="display:none"><section class="panel" id="calendar"><div class="panelhead"><h2>Calendar &amp; Meetings</h2><div class="tools"><button class="btn ghost sm" id="notifBtn" onclick="askNotif()">🔔 Enable alerts</button><button class="btn ghost sm" onclick="exportICS()">⬇ Export all (.ics)</button></div></div><div class="calwrap"><div><div class="calnav"><button class="btn ghost sm" onclick="monthShift(-1)">‹</button><strong id="monthLabel"></strong><button class="btn ghost sm" onclick="monthShift(1)">›</button></div><div class="calgrid" id="calGrid"></div></div><div><div class="muted" id="listLabel" style="margin-bottom:6px"></div><div id="meetList"></div></div></div><div class="note">Alerts pop up while this page is open. For reminders when the page is closed, tap “Phone calendar” on a meeting: it adds the event with your alarms to your phone’s calendar.</div></section></div><section id="adminView" style="display:none"><div class="panelhead"><h2>Admin: all users</h2><div class="tools"><span class="muted">Read-only</span><button class="btn ghost sm" onclick="loadAdmin()">↻ Refresh</button></div></div><div id="adminBody"></div></section><section id="leadsView" style="display:none"><div class="panelhead"><h2>All Leads by Stage</h2><div class="tools"><input class="search" id="lsearch" placeholder="Search name or phone…" oninput="renderBoard()"><button class="btn ghost sm" onclick="showView('dash')">← Dashboard</button></div></div><div class="board" id="board"></div><div class="note">Drag a lead to another column, or use the dropdown on the card, to change its stage.</div></section></main></div>
+</div><div id="calView" style="display:none"><section class="panel" id="calendar"><div class="panelhead"><h2>Calendar &amp; Meetings</h2><div class="tools"><button class="btn ghost sm" id="notifBtn" onclick="askNotif()">🔔 Enable alerts</button><button class="btn ghost sm" onclick="exportICS()">⬇ Export all (.ics)</button></div></div><div class="calwrap"><div><div class="calnav"><button class="btn ghost sm" onclick="monthShift(-1)">‹</button><strong id="monthLabel"></strong><button class="btn ghost sm" onclick="monthShift(1)">›</button></div><div class="calgrid" id="calGrid"></div></div><div><div class="muted" id="listLabel" style="margin-bottom:6px"></div><div id="meetList"></div></div></div><div class="note">Alerts pop up while this page is open. For reminders when the page is closed, tap “Phone calendar” on a meeting: it adds the event with your alarms to your phone’s calendar.</div></section></div><section id="adminView" style="display:none"><div class="panelhead"><h2>Admin: all users and leads</h2><div class="tools"><button class="btn ghost sm" onclick="loadAdmin()">↻ Refresh</button></div></div><div id="adminBody"></div></section><section id="leadsView" style="display:none"><div class="panelhead"><h2>All Leads by Stage</h2><div class="tools"><input class="search" id="lsearch" placeholder="Search name or phone…" oninput="renderBoard()"><select id="lowner" style="display:none" onchange="renderBoard()"></select><button class="btn ghost sm" onclick="showView('dash')">← Dashboard</button></div></div><div class="board" id="board"></div><div class="note">Drag a lead to another column, or use the dropdown on the card, to change its stage.</div></section></main></div>
 <div class="modalback" id="modal"><div class="modal"><h2>Add New Client</h2><form id="clientForm"><div class="formgrid"><div class="field"><label>CLIENT NAME *</label><input name="name" required placeholder="Full name"></div><div class="field"><label>PHONE / WHATSAPP</label><input name="phone" placeholder="+971…"></div><div class="field"><label>PROPERTY TYPE</label><select name="type"><option>Apartment</option><option>Villa / Townhouse</option><option>Commercial</option><option>Land</option><option>Not decided</option></select></div><div class="field"><label>BUDGET</label><input name="budget" placeholder="e.g. AED 1.5M"></div><div class="field"><label>PREFERRED AREA</label><input name="area" placeholder="e.g. Downtown Dubai"></div><div class="field"><label>STATUS</label><select name="status"><option>Fresh Lead</option><option>No Answer</option><option>Not Interested</option><option>Follow-up</option><option>Follow-up Long Term</option><option>Qualified</option><option>Meeting Scheduled</option><option>Meeting Done</option><option>Booked</option><option>Deal Done</option><option>On Hold</option></select></div><div class="field"><label>LEAD SOURCE</label><input name="source" placeholder="Bayut, referral…"></div><div class="field"><label>NEXT FOLLOW-UP DATE</label><input name="next" type="date" data-time-target="clientNextTime"></div><div class="field"><label>FOLLOW-UP TIME</label><input id="clientNextTime" name="nextTime" type="time"></div><div class="field wide"><label>FIRST COMMENT</label><textarea name="notes" placeholder="Client requirements, discussion notes…"></textarea></div></div><div class="modalactions"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn gold">Save Client</button></div></form></div></div>
 <div class="modalback" id="meetModal"><div class="modal"><h2 id="meetTitle">Add Meeting</h2><form id="meetForm"><input type="hidden" name="mid"><div class="formgrid"><div class="field wide"><label>MEETING TITLE *</label><input name="title" required placeholder="e.g. Property viewing, Zoom call…"></div><div class="field"><label>CLIENT</label><select name="client" id="meetClient"></select></div><div class="field"><label>DURATION</label><select name="dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></div><div class="field"><label>MEETING DATE *</label><input id="meetingDate" name="meetingDate" type="date" required data-time-target="meetingTime"></div><div class="field"><label>MEETING TIME *</label><input id="meetingTime" name="meetingTime" type="time" required></div><div class="field wide"><label>LOCATION / MEETING LINK</label><input name="loc" placeholder="Office, project site, Zoom link…"></div><div class="field wide"><label>REMIND ME</label><div class="checks"><label><input type="checkbox" name="rem" value="0">At start</label><label><input type="checkbox" name="rem" value="15" checked>15 min before</label><label><input type="checkbox" name="rem" value="60" checked>1 hour before</label><label><input type="checkbox" name="rem" value="1440">1 day before</label></div></div><div class="field"><label>FOLLOW-UP DATE (OPTIONAL)</label><input name="fu" type="date" data-time-target="meetingFollowTime"></div><div class="field"><label>FOLLOW-UP TIME</label><input id="meetingFollowTime" name="fuTime" type="time"></div><div class="field wide"><label>NOTES</label><textarea name="notes"></textarea></div></div><div class="modalactions"><button type="button" class="btn ghost" onclick="closeMeet()">Cancel</button><button class="btn gold">Save Meeting</button></div></form></div></div><div class="modalback" id="leadModal"><div class="modal" style="width:min(680px,100%)"><h2 id="leadHead">Lead</h2><form id="leadForm"><input type="hidden" name="lid"><div class="formgrid"><div class="field"><label>CLIENT NAME *</label><input name="name" required></div><div class="field"><label>PHONE / WHATSAPP</label><input name="phone"></div><div class="field"><label>PROPERTY TYPE / INTEREST</label><input name="type"></div><div class="field"><label>BUDGET</label><input name="budget"></div><div class="field"><label>PREFERRED AREA</label><input name="area"></div><div class="field"><label>STAGE</label><select name="status"></select></div><div class="field"><label>LEAD SOURCE</label><input name="source"></div><div class="field"><label>NEXT FOLLOW-UP DATE</label><input name="next" type="date" data-time-target="leadNextTime"></div><div class="field"><label>FOLLOW-UP TIME</label><input id="leadNextTime" name="nextTime" type="time"></div></div><div class="modalactions" style="justify-content:space-between"><button type="button" class="btn ghost dangerbtn" onclick="delLead()">Delete lead</button><div style="display:flex;gap:8px"><button type="button" class="btn ghost" onclick="closeLead()">Close</button><button class="btn gold">Save changes</button></div></div></form><h3>Comments history</h3><div class="cadd"><textarea id="newComment" placeholder="Add a comment: call result, what the client said, next step…"></textarea><button class="btn gold" onclick="addComment()">Add</button></div><div id="commentList"></div></div></div>
 <div id="toasts"></div>
+<div class="modalback" id="adminLeadModal"><div class="modal" style="width:min(740px,100%)"><h2 id="adLeadHead">Lead</h2><div class="muted" id="adLeadOwner" style="margin-bottom:10px"></div>
+<form id="adminLeadForm"><div class="formgrid"><div class="field"><label>CLIENT NAME *</label><input name="name" required></div><div class="field"><label>PHONE / WHATSAPP</label><input name="phone"></div><div class="field"><label>PROPERTY TYPE / INTEREST</label><input name="type"></div><div class="field"><label>BUDGET</label><input name="budget"></div><div class="field"><label>PREFERRED AREA</label><input name="area"></div><div class="field"><label>STAGE</label><select name="status"></select></div><div class="field"><label>LEAD SOURCE</label><input name="source"></div><div class="field"><label>NEXT FOLLOW-UP DATE</label><input name="next" type="date"></div><div class="field"><label>FOLLOW-UP TIME</label><input name="nextTime" type="time"></div></div>
+<div class="modalactions" style="justify-content:space-between"><button type="button" class="btn ghost dangerbtn" onclick="adminDelete()">Delete lead</button><div style="display:flex;gap:8px"><button type="button" class="btn ghost" onclick="adminClose()">Close</button><button class="btn gold">Save changes</button></div></div></form>
+<h3>Reassign to another user</h3><div class="cadd"><select id="adTarget" style="flex:1"></select><button type="button" class="btn gold" onclick="adminReassign()">Reassign</button></div><div class="muted">Moves the lead with its full history and its meetings.</div>
+<h3>Comments &amp; history</h3><div class="cadd"><textarea id="adNewComment" placeholder="Add a comment as admin…"></textarea><button type="button" class="btn gold" onclick="adminAddComment()">Add</button></div><div id="adCommentList"></div></div></div>
 <script>
 const today=new Date();const iso=d=>{let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 let clients=JSON.parse(localStorage.getItem('ma_crm_clients')||'null')||[];
 const STAGES=['Fresh Lead','No Answer','Not Interested','Follow-up','Follow-up Long Term','Qualified','Meeting Scheduled','Meeting Done','Booked','Deal Done','On Hold'],MIG={'Follow Up':'Follow-up','Follow Up Long Term':'Follow-up Long Term'};const norm=c=>({...c,status:MIG[c.status]||c.status,comments:c.comments||(c.notes?[{id:c.id,t:'',text:c.notes}]:[])}),lastC=c=>(c.comments||[]).slice().sort((a,b)=>(b.t||'').localeCompare(a.t||''))[0];clients=clients.map(norm);
 const waLink=p=>{let d=String(p||'').replace(/[^\d+]/g,'');if(!d)return'';if(d[0]==='+')d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d[0]==='0')d='971'+d.slice(1);d=d.replace(/\D/g,'');return d.length>=8?'https://wa.me/'+d:''};
 const logAttr=(id,channel)=>id?`onclick="logContact(${id},'${channel}')"`:'';const waBtn=(p,id)=>{const l=waLink(p);return l?`<a class="btn wa sm" target="_blank" rel="noopener" href="${l}" ${logAttr(id,'WhatsApp')}>WhatsApp</a>`:''};const callBtn=(p,id)=>{const d=String(p||'').replace(/[^\d+]/g,'');return d?`<a class="btn ghost sm" href="tel:${d}" ${logAttr(id,'Call')}>Call</a>`:''};
-let cloudClient=null,currentUser=null,cloudReady=false,cloudTimer=null;function queueCloudSave(){if(!cloudReady||!currentUser)return;const status=document.getElementById('signedInEmail');if(status)status.textContent=(currentUser.email||'')+' · Syncing…';clearTimeout(cloudTimer);cloudTimer=setTimeout(async()=>{const payload={user_id:currentUser.id,clients,meetings,updated_at:new Date().toISOString()};const {error}=await cloudClient.from('crm_data').upsert(payload,{onConflict:'user_id'});if(status)status.textContent=(currentUser.email||'')+(error?' · Sync error':' · Synced');if(error)console.error('Cloud save failed:',error.message)},700)}const save=()=>{localStorage.setItem('ma_crm_clients',JSON.stringify(clients));queueCloudSave()};const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const cls=s=>'s'+Math.max(0,STAGES.indexOf(s));
-function renderStageCounts(){const el=document.getElementById('stageCounts');if(!el)return;const n={};clients.forEach(c=>n[c.status]=(n[c.status]||0)+1);el.innerHTML=STAGES.map(st=>`<div class="sc ${cls(st)}" onclick="showView('leads')"><span>${esc(st.toUpperCase())}</span><b>${n[st]||0}</b></div>`).join('');const t=document.getElementById('stageTotal');if(t)t.textContent=clients.length+' leads in total'}
-function render(){
-let due=clients.filter(c=>c.next&&c.next<=iso(today)).sort((a,b)=>a.next.localeCompare(b.next));document.getElementById('followRows').innerHTML=due.map(c=>`<tr><td class="client" style="cursor:pointer" onclick="openLead(${c.id})">${esc(c.name)}</td><td><span class="pill ${cls(c.status)}">${esc(c.status)}</span></td><td class="${c.next<iso(today)?'due':''}">${c.next===iso(today)?'Today':c.next+' · Overdue'}${c.nextTime?' · '+esc(c.nextTime):''}</td><td>${esc(c.phone||'—')}${callBtn(c.phone,c.id)}${waBtn(c.phone,c.id)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No follow-ups due.</td></tr>';
-renderStageCounts();renderBoard();}
-function changeStatus(id,s){const lead=clients.find(c=>c.id===id);if(!lead)return;if(s==='Meeting Scheduled'&&!meetings.some(m=>String(m.client)===String(id)&&new Date(m.date+'T'+(m.time||'23:59')+':00')>=new Date())){render();openMeet(null,id);return}clients=clients.map(c=>c.id===id?{...c,status:s}:c);save();render()}function openModal(){document.getElementById('modal').style.display='flex'}function closeModal(){document.getElementById('modal').style.display='none'}document.getElementById('clientForm').addEventListener('submit',e=>{e.preventDefault();{const _d=Object.fromEntries(new FormData(e.target));if(_d.next&&!_d.nextTime){alert('Please choose a follow-up time.');return}}let d=Object.fromEntries(new FormData(e.target));if(d.next&&!d.nextTime){alert('Please choose a follow-up time.');e.target.elements.nextTime.focus();return}const n=(d.notes||'').trim();delete d.notes;clients.unshift({...d,id:Date.now(),comments:n?[{id:Date.now(),t:new Date().toISOString(),text:n}]:[]});save();render();e.target.reset();closeModal()});render();
+let cloudClient=null,currentUser=null,cloudReady=false,cloudTimer=null;function notify(msg){const box=document.getElementById('toasts');if(!box)return alert(msg);const t=document.createElement('div');t.className='toast';t.innerHTML='<b>'+esc(msg)+'</b><div class="tacts"><button class="btn gold sm">OK</button></div>';t.querySelector('button').onclick=()=>t.remove();box.appendChild(t);setTimeout(()=>t.remove(),15000)}
+function refreshOpenLead(){const m=document.getElementById('leadModal');if(m&&m.style.display==='flex'){const id=+document.getElementById('leadForm').elements.lid.value;if(clients.some(c=>c.id===id))renderComments(id);else closeLead()}}
+async function reloadMine(msg){if(!currentUser)return;const {data,error}=await fetchMine();if(error||!data)return;applyMine(data);render();renderCal();refreshOpenLead();if(msg)notify(msg)}
+async function cloudSaveNow(){if(!currentUser)return 'error';
+if(cloudVersion!==null){const {data:nv,error}=await cloudClient.rpc('crm_save_mine',{p_clients:clients,p_meetings:meetings,p_base:cloudVersion});
+if(!error){if(nv===-1){await reloadMine('Your leads were changed by an administrator. The latest data has been loaded.');return 'conflict'}cloudVersion=nv;return 'ok'}
+if(!/crm_save_mine|schema cache|could not find the function/i.test(error.message)){console.error('Cloud save failed:',error.message);return 'error'}cloudVersion=null}
+const {error:e2}=await cloudClient.from('crm_data').upsert({user_id:currentUser.id,clients,meetings,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(e2){console.error('Cloud save failed:',e2.message);return 'error'}return 'ok'}
+function queueCloudSave(){if(!cloudReady||!currentUser)return;const status=document.getElementById('signedInEmail'),who=()=>currentUser?(currentUser.email||''):'';if(status)status.textContent=who()+' · Syncing…';cloudPending=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(async()=>{cloudTimer=null;const r=await cloudSaveNow();cloudPending=false;if(status&&currentUser)status.textContent=who()+(r==='error'?' · Sync error':r==='conflict'?' · Updated by admin':' · Synced')},700)}
+const save=()=>{localStorage.setItem('ma_crm_clients',JSON.stringify(clients));queueCloudSave()};const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const cls=s=>'s'+Math.max(0,STAGES.indexOf(s));
+
+const sysNote=text=>({id:Date.now()+Math.floor(Math.random()*1000),t:new Date().toISOString(),type:'system',channel:'History',by:(currentUser&&currentUser.email)||'',text});
+const LBL={name:'Name',phone:'Phone',type:'Type',budget:'Budget',area:'Area',source:'Source',next:'Follow-up date',nextTime:'Follow-up time'};
+function changeStatus(id,s){const lead=clients.find(c=>c.id===id);if(!lead||lead.status===s)return;const old=lead.status;clients=clients.map(c=>c.id===id?{...c,status:s,comments:[...(c.comments||[]),sysNote('Status changed: '+old+' → '+s)]}:c);save();render();if(s==='Meeting Scheduled'&&!meetings.some(m=>String(m.client)===String(id)&&new Date(m.date+'T'+(m.time||'23:59')+':00')>=new Date()))openMeet(null,id)}
+function openModal(){document.getElementById('modal').style.display='flex'}function closeModal(){document.getElementById('modal').style.display='none'}document.getElementById('clientForm').addEventListener('submit',e=>{e.preventDefault();{const _d=Object.fromEntries(new FormData(e.target));if(_d.next&&!_d.nextTime){alert('Please choose a follow-up time.');return}}let d=Object.fromEntries(new FormData(e.target));if(d.next&&!d.nextTime){alert('Please choose a follow-up time.');e.target.elements.nextTime.focus();return}const n=(d.notes||'').trim();delete d.notes;clients.unshift({...d,id:Date.now(),comments:n?[{id:Date.now(),t:new Date().toISOString(),text:n}]:[]});save();render();e.target.reset();closeModal()});render();
 const $=id=>document.getElementById(id),MK='ma_crm_meetings',FK='ma_crm_fired';
 // On phones, selecting a date immediately advances to its paired time picker.
 document.querySelectorAll('input[type="date"][data-time-target]').forEach(dateInput=>dateInput.addEventListener('change',()=>{if(!dateInput.value)return;const timeInput=$(dateInput.dataset.timeTarget);if(!timeInput)return;timeInput.focus();try{if(timeInput.showPicker)timeInput.showPicker();else timeInput.click()}catch(_){timeInput.click()}}));
@@ -103,8 +117,7 @@ $('meetForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,
 const meetingDate=E.meetingDate.value,meetingTime=E.meetingTime.value;if(!meetingDate){alert('Please choose the meeting date.');E.meetingDate.focus();return}if(!meetingTime){alert('Please choose the meeting time.');E.meetingTime.focus();return}if(E.fu.value&&!E.fuTime.value){alert('Please choose a time for the client follow-up.');E.fuTime.focus();return}const m={id:E.mid.value?+E.mid.value:Date.now(),title:E.title.value,client:E.client.value,date:meetingDate,time:meetingTime,dur:+E.dur.value,loc:E.loc.value,notes:E.notes.value,rem:[...f.querySelectorAll('[name=rem]:checked')].map(x=>+x.value),fu:E.fu.value,fuTime:E.fuTime.value};
 Object.keys(fired).forEach(k=>{if(k.startsWith(m.id+'_'))delete fired[k]});saveF();
 const isNew=!meetings.some(x=>x.id===m.id);meetings=meetings.filter(x=>x.id!==m.id).concat(m);saveM();if(m.client&&E.fu.value){clients=clients.map(c=>c.id==m.client?{...c,next:E.fu.value,nextTime:E.fuTime.value}:c);save();render()}
-const lead=isNew&&m.client?clients.find(x=>x.id==m.client):null;
-if(lead){if(['Fresh Lead','No Answer','Follow-up','Follow-up Long Term','Qualified'].includes(lead.status))changeStatus(lead.id,'Meeting Scheduled');else if(['Not Interested','On Hold'].includes(lead.status)&&confirm(lead.name+' is "'+lead.status+'". Move to Meeting Scheduled?'))changeStatus(lead.id,'Meeting Scheduled')}view=new Date(+m.date.slice(0,4),+m.date.slice(5,7)-1,1);selDay=null;renderCal();closeMeet();
+view=new Date(+m.date.slice(0,4),+m.date.slice(5,7)-1,1);selDay=null;renderCal();closeMeet();
 if('Notification' in window&&Notification.permission==='default')askNotif();checkReminders()});
 function askNotif(){if(!('Notification' in window))return alert('This browser does not support notifications.');Notification.requestPermission().then(updNotif)}
 function updNotif(){$('notifBtn').textContent=('Notification' in window&&Notification.permission==='granted')?'🔔 Alerts on':'🔔 Enable alerts'}
@@ -122,21 +135,35 @@ function vevent(m){const L=['BEGIN:VEVENT','UID:'+m.id+'@ma-crm','DTSTAMP:'+new 
 function dl(ms,name){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MA CRM//EN','CALSCALE:GREGORIAN'];ms.forEach(m=>L.push(...vevent(m)));L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download=name;a.click()}
 const icsOne=id=>dl([meetings.find(m=>m.id===id)],'meeting.ics'),exportICS=()=>meetings.length?dl(meetings,'crm-meetings.ics'):alert('No meetings yet.');
 const gcal=m=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(m.title)+'&dates='+icsD(startOf(m))+'/'+icsD(endOf(m))+'&location='+encodeURIComponent(m.loc||'')+'&details='+encodeURIComponent(m.notes||'');
-function renderBoard(){const S=STAGES,q=((document.getElementById('lsearch')||{}).value||'').toLowerCase();
-document.getElementById('board').innerHTML=S.map(st=>{const L=clients.filter(c=>c.status===st&&(c.name+' '+(c.phone||'')).toLowerCase().includes(q));
-return `<div class="col" ondragover="event.preventDefault()" ondrop="dropLead(event,'${st}')"><div class="colh ${cls(st)}">${st.toUpperCase()}<span>${L.length}</span></div><div class="colb">${L.map(c=>`<div class="lead" draggable="true" onclick="openLead(${c.id})" ondragstart="event.dataTransfer.setData('text','${c.id}')"><div class="client">${esc(c.name)}</div><div class="muted">${esc([c.type,c.budget,c.area].filter(Boolean).join(' · '))}</div><div class="${c.next&&c.next<iso(today)?'due':'muted'}">${c.next?'Follow-up: '+esc(c.next)+(c.nextTime?' · '+esc(c.nextTime):''):'No follow-up date'}</div>${lastC(c)?`<div class="prev">💬 ${c.comments.length} · ${esc(lastC(c).text.slice(0,70))}</div>`:''}<div class="lacts" onclick="event.stopPropagation()">${callBtn(c.phone,c.id)}${waBtn(c.phone,c.id)}<button class="btn ghost sm" onclick="startLeadCall(${c.id})">+ Call</button></div><select onclick="event.stopPropagation()" onchange="changeStatus(${c.id},this.value)">${S.map(x=>`<option ${x===c.status?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')||'<div class="empty">No leads</div>'}</div></div>`}).join('')}
-function dropLead(e,st){e.preventDefault();changeStatus(+e.dataTransfer.getData('text'),st)}
+let adminReady=false;
+function allItems(){const u=cu(),me=u?u.id:null,out=clients.map(c=>({c,owner:me,email:(u&&u.email)||'',mine:true}));
+if(isAdmin()&&adminReady)adminData.forEach(u=>{if(u.id!==me)u.clients.forEach(c=>out.push({c,owner:u.id,email:u.email,mine:false}))});return out}
+const leadOpenJs=(owner,id,mine)=>mine?`openLead(${id})`:`adminOpen('${owner}',${id})`;
+const ownerChip=(email,mine)=>isAdmin()?`<div class="ownerchip${mine?' me':''}">👤 ${mine?'You':esc(email)}</div>`:'';
+function fillOwnerFilter(){const sel=document.getElementById('lowner'),h=document.querySelector('#leadsView h2');if(!sel)return;const on=isAdmin()&&adminReady;sel.style.display=on?'':'none';if(h)h.textContent='All Leads by Stage'+(on?' · all users':'');if(!on)return;const cur=sel.value,me=cu().id;
+sel.innerHTML='<option value="">All owners</option>'+adminData.map(u=>`<option value="${esc(u.id)}">${esc(u.email)}${u.id===me?' (you)':''}</option>`).join('');sel.value=adminData.some(u=>u.id===cur)?cur:''}
+async function refreshAdminData(){if(!isAdmin()||!cloudReady)return;try{adminData=await adminFetch();adminReady=true;fillOwnerFilter();render();if(document.getElementById('adminView').style.display!=='none')renderAdmin()}catch(e){console.error('Admin data:',e.message)}}
+setInterval(()=>{if(isAdmin()&&cloudReady&&!document.hidden)refreshAdminData()},20000);
+async function adminSetStatus(owner,id,st){adminCur={owner,id};await adminMutate(c=>c.status===st?null:{...c,status:st,comments:[...(c.comments||[]),sysNote('Status changed by admin: '+c.status+' → '+st)]},true)}
+function dropLead(e,st){e.preventDefault();const d=e.dataTransfer.getData('text');if(d.includes('|')){const [o,i]=d.split('|');if(o===(currentUser&&currentUser.id))changeStatus(+i,st);else adminSetStatus(o,+i,st)}else changeStatus(+d,st)}
+function renderBoard(){const S=STAGES,q=((document.getElementById('lsearch')||{}).value||'').toLowerCase(),ow=isAdmin()?((document.getElementById('lowner')||{}).value||''):'',all=allItems();
+document.getElementById('board').innerHTML=S.map(st=>{const L=all.filter(({c,owner,email})=>c.status===st&&(!ow||owner===ow)&&(c.name+' '+(c.phone||'')+' '+(isAdmin()?email:'')).toLowerCase().includes(q));
+return `<div class="col" ondragover="event.preventDefault()" ondrop="dropLead(event,'${st}')"><div class="colh ${cls(st)}">${st.toUpperCase()}<span>${L.length}</span></div><div class="colb">${L.map(({c,owner,email,mine})=>`<div class="lead" draggable="true" onclick="${leadOpenJs(owner,c.id,mine)}" ondragstart="event.dataTransfer.setData('text','${owner}|${c.id}')"><div class="client">${esc(c.name)}</div><div class="muted">${esc([c.type,c.budget,c.area].filter(Boolean).join(' · '))}</div><div class="${c.next&&c.next<iso(today)?'due':'muted'}">${c.next?'Follow-up: '+esc(c.next)+(c.nextTime?' · '+esc(c.nextTime):''):'No follow-up date'}</div>${lastC(c)?`<div class="prev">💬 ${c.comments.length} · ${esc(lastC(c).text.slice(0,70))}</div>`:''}${ownerChip(email,mine)}<div class="lacts" onclick="event.stopPropagation()">${mine?`${callBtn(c.phone,c.id)}${waBtn(c.phone,c.id)}<button class="btn ghost sm" onclick="startLeadCall(${c.id})">+ Call</button>`:adminContact(c.phone)}</div><select onclick="event.stopPropagation()" onchange="${mine?`changeStatus(${c.id},this.value)`:`adminSetStatus('${owner}',${c.id},this.value)`}">${S.map(x=>`<option ${x===c.status?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')||'<div class="empty">No leads</div>'}</div></div>`}).join('')}
+function renderStageCounts(){const el=document.getElementById('stageCounts');if(!el)return;const n={},all=allItems();all.forEach(({c})=>n[c.status]=(n[c.status]||0)+1);el.innerHTML=STAGES.map(st=>`<div class="sc ${cls(st)}" onclick="showView('leads')"><span>${esc(st.toUpperCase())}</span><b>${n[st]||0}</b></div>`).join('');const t=document.getElementById('stageTotal');if(t)t.textContent=all.length+' leads in total'+(isAdmin()&&adminReady?' · all users':'')}
+function render(){
+const due=allItems().filter(x=>x.c.next&&x.c.next<=iso(today)).sort((a,b)=>a.c.next.localeCompare(b.c.next));document.getElementById('followRows').innerHTML=due.map(({c,owner,email,mine})=>`<tr><td class="client" style="cursor:pointer" onclick="${leadOpenJs(owner,c.id,mine)}">${esc(c.name)}${ownerChip(email,mine)}</td><td><span class="pill ${cls(c.status)}">${esc(c.status)}</span></td><td class="${c.next<iso(today)?'due':''}">${c.next===iso(today)?'Today':c.next+' · Overdue'}${c.nextTime?' · '+esc(c.nextTime):''}</td><td>${esc(c.phone||'—')}${mine?callBtn(c.phone,c.id)+waBtn(c.phone,c.id):adminContact(c.phone)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No follow-ups due.</td></tr>';
+renderStageCounts();renderBoard();}
 function showView(v){const ids={dash:'dashView',cal:'calView',leads:'leadsView',admin:'adminView'};for(const k in ids){const e=document.getElementById(ids[k]);if(e)e.style.display=k===v?'':'none'}document.querySelector('.h1').textContent={dash:'Dashboard',cal:'Calendar',leads:'Leads',admin:'Admin'}[v]||'Dashboard';document.querySelectorAll('.nav a[data-v]').forEach(a=>a.classList.toggle('active',a.dataset.v===v));if(v==='admin')loadAdmin();if(v==='cal')renderCal();window.scrollTo(0,0)}
 const LF=['name','phone','type','budget','area','source','next','nextTime'];
 function openLead(id){const c=clients.find(x=>x.id===id);if(!c)return;const E=$('leadForm').elements;E.lid.value=id;E.status.innerHTML=STAGES.map(x=>`<option ${x===c.status?'selected':''}>${x}</option>`).join('');LF.forEach(k=>E[k].value=c[k]||'');$('leadHead').innerHTML=esc(c.name)+' <span class=\"leadContactActions\">'+callBtn(c.phone,id)+waBtn(c.phone,id)+'</span>'; $('newComment').value='';renderComments(id);$('leadModal').style.display='flex'}
 function closeLead(){$('leadModal').style.display='none'}
-$('leadForm').addEventListener('submit',e=>{e.preventDefault();const E=e.target.elements;if(E.next.value&&!E.nextTime.value){alert('Please choose a follow-up time.');E.nextTime.focus();return}const id=+E.lid.value,u={status:E.status.value};LF.forEach(k=>u[k]=E[k].value);clients=clients.map(c=>c.id===id?{...c,...u}:c);save();render();closeLead()});
+$('leadForm').addEventListener('submit',e=>{e.preventDefault();const E=e.target.elements;if(E.next.value&&!E.nextTime.value){alert('Please choose a follow-up time.');E.nextTime.focus();return}const id=+E.lid.value,o=clients.find(c=>c.id===id)||{},u={status:E.status.value},ch=[];LF.forEach(k=>u[k]=E[k].value);if((o.status||'')!==u.status)ch.push('Status: '+o.status+' → '+u.status);LF.forEach(k=>{if((o[k]||'')!==(u[k]||''))ch.push((LBL[k]||k)+': '+(o[k]||'—')+' → '+(u[k]||'—'))});clients=clients.map(c=>c.id===id?{...c,...u,comments:ch.length?[...(c.comments||[]),sysNote('Updated: '+ch.join('; '))]:c.comments}:c);save();render();closeLead()});
 function delLead(){const id=+$('leadForm').elements.lid.value,c=clients.find(x=>x.id===id);if(!c||!confirm('Delete '+c.name+' and all comments? This cannot be undone.'))return;clients=clients.filter(x=>x.id!==id);save();render();closeLead()}
 const fmtDT=t=>t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Earlier note';
-function renderComments(id){const c=clients.find(x=>x.id===id),L=(c.comments||[]).slice().sort((a,b)=>(b.t||'').localeCompare(a.t||''));$('commentList').innerHTML=L.map(k=>`<div class=\"cmt\"><div class=\"muted\">${k.channel?`<b>${esc(k.channel)}</b> · `:''}${fmtDT(k.t)}<a href=\"#\" onclick=\"delComment(${id},${k.id});return false\">delete</a></div><div>${esc(k.text).replace(/\n/g,'<br>')}</div></div>`).join('')||'<div class=\"empty\">No communication history yet.</div>'}
+function renderComments(id){const c=clients.find(x=>x.id===id),L=(c.comments||[]).slice().sort((a,b)=>(b.t||'').localeCompare(a.t||''));$('commentList').innerHTML=L.map(k=>`<div class=\"cmt\"><div class=\"muted\">${k.channel?`<b>${esc(k.channel)}</b> · `:''}${fmtDT(k.t)}${k.by?' · '+esc(k.by):''}<a href=\"#\" onclick=\"delComment(${id},${k.id});return false\">delete</a></div><div>${esc(k.text).replace(/\n/g,'<br>')}</div></div>`).join('')||'<div class=\"empty\">No communication history yet.</div>'}
 function logContact(id,channel){const t=new Date().toISOString(),entry={id:Date.now(),t,channel,text:channel==='Call'?'Call initiated from CRM':'WhatsApp chat opened from CRM'};clients=clients.map(c=>c.id===id?{...c,comments:[...(c.comments||[]),entry]}:c);save();if($('leadModal').style.display==='flex'&&+$('leadForm').elements.lid.value===id)renderComments(id);}
 function startLeadCall(id){const c=clients.find(x=>x.id===id);if(!c||!c.phone){alert('Add a phone number to this lead first.');return}logContact(id,'Call');const d=String(c.phone).replace(/[^\d+]/g,'');window.location.href='tel:'+d;}
-function addComment(){const id=+$('leadForm').elements.lid.value,t=$('newComment').value.trim();if(!t)return;clients=clients.map(c=>c.id===id?{...c,comments:[...(c.comments||[]),{id:Date.now(),t:new Date().toISOString(),text:t}]}:c);save();$('newComment').value='';renderComments(id);render()}
+function addComment(){const id=+$('leadForm').elements.lid.value,t=$('newComment').value.trim();if(!t)return;clients=clients.map(c=>c.id===id?{...c,comments:[...(c.comments||[]),{id:Date.now(),t:new Date().toISOString(),by:(currentUser&&currentUser.email)||'',text:t}]}:c);save();$('newComment').value='';renderComments(id);render()}
 function delComment(id,kid){if(!confirm('Delete this comment?'))return;clients=clients.map(c=>c.id===id?{...c,comments:c.comments.filter(k=>k.id!==kid)}:c);save();renderComments(id);render()}
 const COLS={name:['name','client','client name','full name','lead','lead name','الاسم','اسم العميل'],phone:['phone','mobile','whatsapp','phone / whatsapp','tel','telephone','number','رقم','رقم الهاتف','الهاتف','الموبايل','الجوال','واتساب'],type:['type','property type','interest','النوع','نوع العقار'],budget:['budget','الميزانية'],area:['area','preferred area','location','المنطقة'],source:['source','lead source','المصدر'],status:['status','stage','الحالة'],next:['next','next follow-up','next follow up','follow-up date','follow up','المتابعة'],notes:['notes','note','comment','comments','ملاحظات']};
 const toISO=v=>{v=String(v||'').trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);return m?(m[3].length===2?'20'+m[3]:m[3])+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
@@ -162,283 +189,60 @@ const SUPABASE_URL='https://gaiotgjavltwuumhvydo.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_JDQ84fOEk36Kg2jhE_kZDQ_xUvvtTLC';
 const gate=document.getElementById('loginGate'),workspace=document.querySelector('.shell'),loginForm=document.getElementById('loginForm'),loginButton=document.getElementById('loginButton'),loginError=document.getElementById('loginError');
 function wipeLocal(){clients=[];meetings=[];fired={};['ma_crm_clients',MK,FK].forEach(k=>localStorage.removeItem(k));
-['leadModal','meetModal','modal','dlg'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
-['leadForm','meetForm','clientForm'].forEach(id=>{const f=document.getElementById(id);if(f)f.reset()});
-['commentList','leadHead','toasts','meetList'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=''});
-adminRows=[];adminSel=null;const ab=document.getElementById('adminBody');if(ab)ab.innerHTML='';const an=document.getElementById('adminNav');if(an)an.style.display='none';try{showView('dash');render();renderCal()}catch(e){}}
+['leadModal','meetModal','modal','dlg','adminLeadModal'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+['leadForm','meetForm','clientForm','adminLeadForm'].forEach(id=>{const f=document.getElementById(id);if(f)f.reset()});
+['commentList','leadHead','toasts','meetList','adLeadHead','adLeadOwner','adTarget','adCommentList','adminList','lowner'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=''});
+adminData=[];adminCur=null;adminReady=false;const ab=document.getElementById('adminBody');if(ab)ab.innerHTML='';const an=document.getElementById('adminNav');if(an)an.style.display='none';try{showView('dash');render();renderCal()}catch(e){}}
 function showLogin(message=''){wipeLocal();document.getElementById('loginPassword').value='';gate.style.display='flex';workspace.style.display='none';loginError.textContent=message}
-function showWorkspace(){touchActive();document.getElementById('adminNav').style.display=isAdmin()?'':'none';gate.style.display='none';workspace.style.display='';document.getElementById('signedInEmail').textContent=currentUser?.email||'';render();renderCal();updNotif();checkReminders()}
-async function loadUserCRM(user){currentUser=user;cloudReady=false;const {data,error}=await cloudClient.from('crm_data').select('clients,meetings').eq('user_id',user.id).maybeSingle();if(error){showLogin('Could not load your cloud data: '+error.message);return}
-if(data){clients=(Array.isArray(data.clients)?data.clients:[]).map(norm);meetings=Array.isArray(data.meetings)?data.meetings:[];localStorage.setItem('ma_crm_clients',JSON.stringify(clients));localStorage.setItem(MK,JSON.stringify(meetings));}
-else{clients=[];meetings=[];const {error:insertError}=await cloudClient.from('crm_data').insert({user_id:user.id,clients,meetings,updated_at:new Date().toISOString()});if(insertError){showLogin('Could not initialize cloud storage: '+insertError.message);return}}
+function showWorkspace(){touchActive();document.getElementById('adminNav').style.display=isAdmin()?'':'none';gate.style.display='none';workspace.style.display='';document.getElementById('signedInEmail').textContent=currentUser?.email||'';render();renderCal();updNotif();checkReminders();if(isAdmin())refreshAdminData()}
+let cloudVersion=null,cloudPending=false;
+async function fetchMine(){let r=await cloudClient.from('crm_data').select('clients,meetings,version').eq('user_id',currentUser.id).maybeSingle();if(r.error&&/version/i.test(r.error.message)){r=await cloudClient.from('crm_data').select('clients,meetings').eq('user_id',currentUser.id).maybeSingle();if(!r.error&&r.data)r.data.version=null}return r}
+function applyMine(d){clients=(Array.isArray(d.clients)?d.clients:[]).map(norm);meetings=Array.isArray(d.meetings)?d.meetings:[];cloudVersion=(d.version===undefined||d.version===null)?null:d.version;localStorage.setItem('ma_crm_clients',JSON.stringify(clients));localStorage.setItem(MK,JSON.stringify(meetings))}
+async function loadUserCRM(user){currentUser=user;cloudReady=false;const {data,error}=await fetchMine();if(error){showLogin('Could not load your cloud data: '+error.message);return}
+if(data)applyMine(data);else{clients=[];meetings=[];cloudVersion=null;const {error:ie}=await cloudClient.from('crm_data').insert({user_id:user.id,clients,meetings,updated_at:new Date().toISOString()});if(ie){showLogin('Could not initialize cloud storage: '+ie.message);return}const r=await fetchMine();if(r.data&&r.data.version!==undefined)cloudVersion=r.data.version}
 cloudReady=true;showWorkspace()}
-async function signOutCRM(msg=''){const u=currentUser;if(cloudReady&&u){try{clearTimeout(cloudTimer);await cloudClient.from('crm_data').upsert({user_id:u.id,clients,meetings,updated_at:new Date().toISOString()},{onConflict:'user_id'})}catch(e){}}
+
+async function signOutCRM(msg=''){const u=currentUser;if(cloudReady&&u&&cloudPending){try{clearTimeout(cloudTimer);cloudPending=false;await cloudSaveNow()}catch(e){}}
 cloudReady=false;currentUser=null;try{await cloudClient.auth.signOut({scope:'local'})}catch(e){}showLogin(msg)}
-loginForm.addEventListener('submit',async e=>{
-  e.preventDefault();
-  loginError.textContent='';
-  loginButton.disabled=true;
-  loginButton.textContent='Signing in…';
-
-  try{
-    if(!cloudClient) throw new Error('Supabase connection is not ready.');
-
-    const {data,error}=await cloudClient.auth.signInWithPassword({
-      email:document.getElementById('loginEmail').value.trim(),
-      password:document.getElementById('loginPassword').value
-    });
-
-    if(error) throw error;
-    if(!data.user) throw new Error('No user returned from Supabase.');
-
-    alert('Login accepted. Checking CRM data...');
-    await loadUserCRM(data.user);
-
-  }catch(err){
-    alert('LOGIN ERROR: '+(err.message||'Unknown error'));
-    loginError.textContent=err.message||'Sign in failed.';
-  }finally{
-    loginButton.disabled=false;
-    loginButton.textContent='Sign in';
-  }
-});
-// Admin: read-only overview of all users (the database only returns other users' rows if the account has role=admin)
-const isAdmin=()=>!!(currentUser&&currentUser.app_metadata&&currentUser.app_metadata.role==='admin');
-let adminRows=[],adminSel=null;
-
-async function loadAdmin(){
-  if(!isAdmin()){showView('dash');return}
-  const el=document.getElementById('adminBody');
-  el.innerHTML='<div class="empty">Loading…</div>';
-
-  const [a,b]=await Promise.all([
-    cloudClient.from('crm_data').select('user_id,clients,meetings,updated_at'),
-    cloudClient.from('profiles').select('user_id,email,full_name')
-  ]);
-
-  if(a.error||b.error){
-    el.innerHTML='<div class="empty">Could not load: '+esc((a.error||b.error).message)+'</div>';
-    return;
-  }
-
-  const names={
-    'nihednessrine@gmail.com':'Nihed',
-    'mawad3642@gmail.com':'Mohamed Awad',
-    'mohamed.awad.dxb@gmail.com':'Admin'
-  };
-
-  const m=new Map();
-  (b.data||[]).forEach(p=>m.set(p.user_id,{
-    id:p.user_id,email:p.email||p.user_id,
-    name:p.full_name||names[p.email]||p.email||p.user_id,
-    clients:[],meetings:[],upd:''
-  }));
-
-  (a.data||[]).forEach(r=>{
-    const u=m.get(r.user_id)||{
-      id:r.user_id,email:r.user_id,name:r.user_id,
-      clients:[],meetings:[],upd:''
-    };
-    u.clients=Array.isArray(r.clients)?r.clients:[];
-    u.meetings=Array.isArray(r.meetings)?r.meetings:[];
-    u.upd=r.updated_at||'';
-    m.set(r.user_id,u);
-  });
-
-  adminRows=[...m.values()].sort((x,y)=>x.name.localeCompare(y.name));
-  renderAdmin();
-}
-
-function adminPick(id){
-  adminSel=adminSel===id?null:id;
-  renderAdmin();
-}
-
-async function adminSaveLead(ownerId,leadId){
-  const f=document.getElementById('adminLead_'+ownerId+'_'+leadId);
-  if(!f)return;
-  const E=f.elements;
-
-  if(E.next.value&&!E.nextTime.value){
-    alert('Please choose a follow-up time.');
-    E.nextTime.focus();
-    return;
-  }
-
-  const u=adminRows.find(x=>x.id===ownerId);
-  if(!u)return;
-  const old=u.clients.find(c=>String(c.id)===String(leadId));
-  if(!old)return;
-
-  const updated={...old,status:E.status.value};
-  LF.forEach(k=>updated[k]=E[k].value);
-
-  const comment=E.adminComment.value.trim();
-  if(comment){
-    updated.comments=[
-      ...(old.comments||[]),
-      {id:Date.now(),t:new Date().toISOString(),text:comment}
-    ];
-  }
-
-  const newClients=u.clients.map(c=>
-    String(c.id)===String(leadId)?updated:c
-  );
-
-  const {error}=await cloudClient.from('crm_data')
-    .update({clients:newClients,updated_at:new Date().toISOString()})
-    .eq('user_id',ownerId);
-
-  if(error){
-    alert('Save failed: '+error.message);
-    return;
-  }
-
-  u.clients=newClients;
-  u.upd=new Date().toISOString();
-  renderAdmin();
-  alert('Lead updated successfully.');
-}
-
-async function adminTransferLead(ownerId,leadId){
-  const f=document.getElementById('adminLead_'+ownerId+'_'+leadId);
-  if(!f)return;
-
-  const target=f.elements.transferOwner.value;
-  if(!target){
-    alert('Please select a new owner.');
-    return;
-  }
-  if(target===ownerId){
-    alert('This lead already belongs to this user.');
-    return;
-  }
-  if(!confirm('Transfer this lead to the selected user?'))return;
-
-  const {data,error}=await cloudClient.rpc('admin_transfer_lead',{
-    p_source_user_id:ownerId,
-    p_target_user_id:target,
-    p_lead_id:String(leadId)
-  });
-
-  if(error){
-    alert('Transfer failed: '+error.message);
-    return;
-  }
-  if(data&&!data.success){
-    alert('Transfer was not completed.');
-    return;
-  }
-
-  adminSel=target;
-  await loadAdmin();
-  alert('Lead transferred successfully.');
-}
-
-function renderAdmin(){
-  const el=document.getElementById('adminBody');
-  const t={l:0,m:0,s:{}};
-
-  adminRows.forEach(u=>{
-    t.l+=u.clients.length;
-    t.m+=u.meetings.length;
-    u.clients.forEach(c=>{
-      t.s[c.status]=(t.s[c.status]||0)+1;
-    });
-  });
-
-  let h=`<div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-    <div class="stat"><div class="label">USERS</div><strong>${adminRows.length}</strong><small>Accounts</small></div>
-    <div class="stat"><div class="label">TOTAL LEADS</div><strong>${t.l}</strong><small>All users</small></div>
-    <div class="stat"><div class="label">MEETINGS</div><strong>${t.m}</strong><small>All users</small></div>
-    <div class="stat"><div class="label">DEALS DONE</div><strong>${t.s['Deal Done']||0}</strong><small>All users</small></div>
-  </div>`;
-
-  h+='<div style="margin:14px 0">'+STAGES.map(x=>
-    `<span class="pill ${cls(x)}" style="margin:0 6px 6px 0;display:inline-block">${esc(x)} · ${t.s[x]||0}</span>`
-  ).join('')+'</div>';
-
-  h+='<div class="tablewrap"><table><thead><tr><th>OWNER</th><th>LEADS</th><th>MEETINGS</th><th>LAST SYNC</th></tr></thead><tbody>'+
-    adminRows.map(u=>`<tr class="urow" onclick="adminPick('${esc(u.id)}')">
-      <td class="client">${esc(u.name)}</td>
-      <td>${u.clients.length}</td><td>${u.meetings.length}</td>
-      <td>${u.upd?esc(fmtDT(u.upd)):'Never signed in'}</td>
-    </tr>`).join('')+'</tbody></table></div>';
-
-  const u=adminRows.find(x=>x.id===adminSel);
-
-  if(u){
-    const L=u.clients.slice().sort((a,b)=>
-      STAGES.indexOf(a.status)-STAGES.indexOf(b.status)
-    );
-
-    h+=`<h3 style="margin:22px 0 6px">${esc(u.name)}: ${L.length} leads</h3>`;
-
-    h+=L.map(c=>{
-      const cm=(c.comments||[]).slice().sort((a,b)=>
-        (b.t||'').localeCompare(a.t||'')
-      );
-      const fid='adminLead_'+u.id+'_'+c.id;
-
-      return `<details class="adl">
-        <summary><b>${esc(c.name)}</b>
-          <span class="pill ${cls(c.status)}">${esc(c.status)}</span>
-          <span class="muted">${esc([c.phone,c.budget,c.area].filter(Boolean).join(' · '))}</span>
-          <span class="muted">${c.next?'Follow-up '+esc(c.next):''}</span>
-          <span class="muted">💬 ${cm.length}</span>
-        </summary>
-
-        <form id="${esc(fid)}" onsubmit="event.preventDefault();adminSaveLead('${esc(u.id)}','${esc(c.id)}')">
-          <div class="formgrid">
-            <div class="field"><label>CLIENT NAME</label><input name="name" required value="${esc(c.name)}"></div>
-            <div class="field"><label>PHONE / WHATSAPP</label><input name="phone" value="${esc(c.phone)}"></div>
-            <div class="field"><label>PROPERTY TYPE / INTEREST</label><input name="type" value="${esc(c.type)}"></div>
-            <div class="field"><label>BUDGET</label><input name="budget" value="${esc(c.budget)}"></div>
-            <div class="field"><label>PREFERRED AREA</label><input name="area" value="${esc(c.area)}"></div>
-            <div class="field"><label>STAGE</label><select name="status">
-              ${STAGES.map(s=>`<option value="${esc(s)}" ${s===c.status?'selected':''}>${esc(s)}</option>`).join('')}
-            </select></div>
-            <div class="field"><label>LEAD SOURCE</label><input name="source" value="${esc(c.source)}"></div>
-            <div class="field"><label>FOLLOW-UP DATE</label><input name="next" type="date" value="${esc(c.next)}"></div>
-            <div class="field"><label>FOLLOW-UP TIME</label><input name="nextTime" type="time" value="${esc(c.nextTime)}"></div>
-            <div class="field wide"><label>ADD COMMENT / NOTE</label><textarea name="adminComment" placeholder="Add a comment or update..."></textarea></div>
-          </div>
-
-          <div class="modalactions">
-            <button class="btn gold" type="submit">Save Changes</button>
-          </div>
-
-          <div class="field" style="margin-top:15px">
-            <label>TRANSFER LEAD TO</label>
-            <select name="transferOwner">
-              <option value="">Select new owner</option>
-              ${adminRows.filter(x=>x.id!==u.id).map(x=>
-                `<option value="${esc(x.id)}">${esc(x.name)}</option>`
-              ).join('')}
-            </select>
-            <button type="button" class="btn ghost" style="margin-top:8px"
-              onclick="adminTransferLead('${esc(u.id)}','${esc(c.id)}')">Transfer Lead</button>
-          </div>
-        </form>
-
-        <h4 style="margin:16px 0 8px">Comments History</h4>
-        ${cm.map(k=>`<div class="cmt">
-          <div class="muted">${esc(fmtDT(k.t))}</div>
-          <div>${esc(k.text).replace(/\n/g,'<br>')}</div>
-        </div>`).join('')||'<div class="cmt muted">No comments.</div>'}
-      </details>`;
-    }).join('')||'<div class="empty">No leads.</div>';
-
-    const M=u.meetings.slice().sort((a,b)=>
-      (a.date+a.time).localeCompare(b.date+b.time)
-    );
-    h+=`<h3 style="margin:22px 0 6px">Meetings (${M.length})</h3>`+
-      (M.map(x=>`<div class="cmt"><b>${esc(x.date)} ${esc(x.time)}</b> · ${esc(x.title)} <span class="muted">${esc(x.loc||'')}</span></div>`).join('')||'<div class="empty">No meetings.</div>');
-  }
-
-  el.innerHTML=h;
-}
-
+loginForm.addEventListener('submit',async e=>{e.preventDefault();loginError.textContent='';loginButton.disabled=true;loginButton.textContent='Signing in…';try{if(!cloudClient)throw new Error('Secure connection is not ready. Refresh the page and try again.');const {data,error}=await cloudClient.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});if(error)throw error;if(data.user)await loadUserCRM(data.user)}catch(err){showLogin(err.message||'Sign in failed. Please try again.')}finally{loginButton.disabled=false;loginButton.textContent='Sign in'}});
+// ===== Admin: manage every user's leads. The database functions (crm_admin_*) enforce admin-only access. =====
+function cu(){try{return currentUser}catch(e){return null}}
+function isAdmin(){const u=cu();return !!(u&&u.app_metadata&&u.app_metadata.role==='admin')}
+let adminData=[],adminF={q:'',owner:'',stage:''},adminCur=null;const ADF=['name','phone','type','budget','area','source','next','nextTime'];
+async function adminFetch(){const {data,error}=await cloudClient.rpc('crm_admin_overview');if(error)throw new Error(error.message);return (data||[]).map(r=>({id:r.user_id,email:r.email||r.user_id,clients:Array.isArray(r.clients)?r.clients.map(norm):[],meetings:Array.isArray(r.meetings)?r.meetings:[],upd:r.updated_at||''}))}
+async function loadAdmin(){if(!isAdmin()){showView('dash');return}const el=document.getElementById('adminBody');el.innerHTML='<div class="empty">Loading…</div>';try{adminData=await adminFetch();renderAdmin()}catch(e){el.innerHTML='<div class="empty">Could not load admin data: '+esc(e.message)+'<br>Make sure supabase-admin-v2.sql was run in Supabase.</div>'}}
+const adminLeads=()=>adminData.flatMap(u=>u.clients.map(c=>({c,u})));
+const adminContact=p=>{const l=waLink(p);if(!l)return esc(p||'—');return '<a class="btn ghost sm" style="margin-left:0" href="tel:+'+l.split('/').pop()+'">Call</a><a class="btn wa sm" target="_blank" rel="noopener" href="'+l+'">WhatsApp</a>'};
+function renderAdmin(){const el=document.getElementById('adminBody'),all=adminLeads(),f=adminF,n=st=>all.filter(x=>x.c.status===st).length,mt=adminData.reduce((a,u)=>a+u.meetings.length,0);
+let h='<div class="stagegrid" style="margin-bottom:14px">'+[['USERS',adminData.length],['LEADS',all.length],['MEETINGS',mt],['BOOKED',n('Booked')],['DEAL DONE',n('Deal Done')]].map(([a,b])=>`<div class="sc s0" style="cursor:default"><span>${a}</span><b>${b}</b></div>`).join('')+'</div>';
+h+='<div class="tablewrap"><table><thead><tr><th>USER</th><th>LEADS</th><th>BOOKED</th><th>DEALS</th><th>MEETINGS</th><th>LAST SYNC</th></tr></thead><tbody>'+adminData.map(u=>`<tr class="urow" onclick="adminOwner('${esc(u.id)}')"><td class="client">${esc(u.email)}</td><td>${u.clients.length}</td><td>${u.clients.filter(c=>c.status==='Booked').length}</td><td>${u.clients.filter(c=>c.status==='Deal Done').length}</td><td>${u.meetings.length}</td><td>${u.upd?esc(fmtDT(u.upd)):'—'}</td></tr>`).join('')+'</tbody></table></div>';
+h+=`<div class="tools" style="margin:16px 0 8px;flex-wrap:wrap"><input class="search" id="adQ" placeholder="Search name or phone…" value="${esc(f.q)}" oninput="adminF.q=this.value;renderAdminList()"><select id="adO" onchange="adminF.owner=this.value;renderAdminList()"><option value="">All users</option>${adminData.map(u=>`<option value="${esc(u.id)}" ${f.owner===u.id?'selected':''}>${esc(u.email)}</option>`).join('')}</select><select id="adS" onchange="adminF.stage=this.value;renderAdminList()"><option value="">All stages</option>${STAGES.map(s=>`<option ${f.stage===s?'selected':''}>${s}</option>`).join('')}</select></div><div id="adminList"></div>`;
+el.innerHTML=h;renderAdminList()}
+function renderAdminList(){const f=adminF,q=f.q.toLowerCase(),L=adminLeads().filter(({c,u})=>(!f.owner||u.id===f.owner)&&(!f.stage||c.status===f.stage)&&(!q||(c.name+' '+(c.phone||'')).toLowerCase().includes(q))).sort((a,b)=>String(a.u.email).localeCompare(String(b.u.email))||STAGES.indexOf(a.c.status)-STAGES.indexOf(b.c.status));
+document.getElementById('adminList').innerHTML='<div class="muted" style="margin-bottom:6px">'+L.length+' leads</div><div class="tablewrap"><table><thead><tr><th>LEAD</th><th>OWNER</th><th>STAGE</th><th>FOLLOW-UP</th><th>CONTACT</th></tr></thead><tbody>'+(L.map(({c,u})=>`<tr class="urow" onclick="adminOpen('${esc(u.id)}',${c.id})"><td class="client">${esc(c.name)}</td><td>${esc(u.email)}</td><td><span class="pill ${cls(c.status)}">${esc(c.status)}</span></td><td>${c.next?esc(c.next)+(c.nextTime?' · '+esc(c.nextTime):''):'—'}</td><td onclick="event.stopPropagation()">${adminContact(c.phone)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No leads match.</td></tr>')+'</tbody></table></div>'}
+function adminOwner(id){adminF.owner=adminF.owner===id?'':id;renderAdmin()}
+const adminFind=(o,id)=>{const u=adminData.find(x=>x.id===o);return u?{u,c:u.clients.find(x=>x.id===id)}:{}};
+function adminOpen(owner,id){const {u,c}=adminFind(owner,id);if(!c)return;adminCur={owner,id};const E=document.getElementById('adminLeadForm').elements;ADF.forEach(k=>E[k].value=c[k]||'');E.status.innerHTML=STAGES.map(x=>`<option ${x===c.status?'selected':''}>${x}</option>`).join('');
+document.getElementById('adLeadHead').innerHTML=esc(c.name)+' '+adminContact(c.phone);document.getElementById('adLeadOwner').innerHTML='Owner: <b>'+esc(u.email)+'</b>';
+document.getElementById('adTarget').innerHTML=adminData.filter(x=>x.id!==owner).map(x=>`<option value="${esc(x.id)}">${esc(x.email)}</option>`).join('');document.getElementById('adNewComment').value='';renderAdminHistory(c);document.getElementById('adminLeadModal').style.display='flex'}
+function renderAdminHistory(c){const L=(c.comments||[]).slice().sort((a,b)=>(b.t||'').localeCompare(a.t||''));document.getElementById('adCommentList').innerHTML=L.map(k=>`<div class="cmt"><div class="muted">${k.channel?'<b>'+esc(k.channel)+'</b> · ':''}${esc(fmtDT(k.t))}${k.by?' · '+esc(k.by):''}</div><div>${esc(k.text).replace(/\n/g,'<br>')}</div></div>`).join('')||'<div class="empty">No history yet.</div>'}
+function adminClose(){document.getElementById('adminLeadModal').style.display='none';adminCur=null}
+// always apply a change on the freshest copy of the lead so nothing the owner just wrote is lost
+async function adminMutate(fn,close){if(!adminCur)return;const {owner,id}=adminCur;try{const fresh=await adminFetch(),u=fresh.find(x=>x.id===owner),c=u&&u.clients.find(x=>x.id===id);if(!c){alert('This lead no longer exists for that user.');adminData=fresh;renderAdmin();adminClose();return}
+const nl=fn(c);if(nl){const {error}=await cloudClient.rpc('crm_admin_upsert_lead',{p_owner:owner,p_lead:nl});if(error)throw new Error(error.message)}
+adminData=await adminFetch();renderAdmin();render();if(close)adminClose();else adminOpen(owner,id)}catch(e){alert('Could not save: '+e.message)}}
+document.getElementById('adminLeadForm').addEventListener('submit',e=>{e.preventDefault();const E=e.target.elements;if(E.next.value&&!E.nextTime.value){alert('Please choose a follow-up time.');E.nextTime.focus();return}
+const v={status:E.status.value};ADF.forEach(k=>v[k]=E[k].value);
+adminMutate(c=>{const ch=[];if((c.status||'')!==v.status)ch.push('Status: '+c.status+' → '+v.status);ADF.forEach(k=>{if((c[k]||'')!==(v[k]||''))ch.push(LBL[k]+': '+(c[k]||'—')+' → '+(v[k]||'—'))});return ch.length?{...c,...v,comments:[...(c.comments||[]),sysNote('Updated by admin: '+ch.join('; '))]}:null},true)});
+function adminAddComment(){const t=document.getElementById('adNewComment').value.trim();if(!t)return;adminMutate(c=>({...c,comments:[...(c.comments||[]),{id:Date.now(),t:new Date().toISOString(),by:(currentUser&&currentUser.email)||'',text:t}]}),false)}
+async function adminReassign(){if(!adminCur)return;const to=document.getElementById('adTarget').value,{owner,id}=adminCur,{u,c}=adminFind(owner,id),tu=adminData.find(x=>x.id===to);if(!to||!tu)return alert('Choose a user first.');
+if(!confirm('Move "'+c.name+'" from '+u.email+' to '+tu.email+'?\nThe full history and its meetings move with it.'))return;
+const {data,error}=await cloudClient.rpc('crm_admin_reassign_lead',{p_from:owner,p_to:to,p_lead_id:id});if(error)return alert('Could not reassign: '+error.message);
+adminData=await adminFetch();renderAdmin();render();adminClose();notify('Lead moved to '+tu.email+(data&&data.meetings_moved?' (with '+data.meetings_moved+' meeting(s))':''))}
+async function adminDelete(){if(!adminCur)return;const {owner,id}=adminCur,{u,c}=adminFind(owner,id);if(!confirm('Delete "'+c.name+'" from '+u.email+' with its history and meetings? This cannot be undone.'))return;
+const {error}=await cloudClient.rpc('crm_admin_delete_lead',{p_owner:owner,p_lead_id:id});if(error)return alert('Could not delete: '+error.message);adminData=await adminFetch();renderAdmin();render();adminClose()}
+async function pollMine(){if(!cloudReady||!currentUser||cloudVersion===null||cloudPending||document.hidden)return;const {data}=await cloudClient.from('crm_data').select('version').eq('user_id',currentUser.id).maybeSingle();if(data&&data.version!==cloudVersion&&!cloudPending)await reloadMine('Your leads were updated by an administrator.')}
+setInterval(pollMine,20000);
 // Auto sign-out after 5 minutes away from the site (tab hidden, window not focused, or page closed)
 const AWAY_MS=5*60*1000,LK='ma_crm_last_active';let lastInt=Date.now(),loggingOut=false;
 const touchActive=()=>{if(currentUser&&cloudReady)localStorage.setItem(LK,String(Date.now()))};
